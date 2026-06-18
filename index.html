@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Space Invaders game">
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="hud" aria-live="polite">
+        <div>
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Wave</span>
+          <strong id="wave">1</strong>
+        </div>
+        <div>
+          <span class="label">Lives</span>
+          <strong id="lives">3</strong>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="leftButton" type="button" aria-label="Move left">◀</button>
+        <button id="fireButton" type="button" aria-label="Fire">●</button>
+        <button id="rightButton" type="button" aria-label="Move right">▶</button>
+      </div>
+
+      <div class="actions">
+        <button id="pauseButton" type="button">Pause</button>
+        <button id="fullscreenButton" type="button">Full Screen</button>
+      </div>
+
+      <section id="overlay" class="overlay">
+        <h1>Space Invaders</h1>
+        <p id="overlayText">Defend Earth. Arrow keys move, Space fires.</p>
+        <button id="startButton" type="button">Start Game</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

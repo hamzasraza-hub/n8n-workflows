@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #02030a;
+  color: #f8fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(63, 184, 255, 0.22), transparent 24rem),
+    radial-gradient(circle at 82% 10%, rgba(255, 78, 116, 0.16), transparent 26rem),
+    #02030a;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(6, 11, 25, 0.72);
+  color: #f8fbff;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  touch-action: manipulation;
+}
+
+button:hover,
+button:focus-visible {
+  border-color: #78e3ff;
+  box-shadow: 0 0 0 3px rgba(120, 227, 255, 0.2);
+  outline: none;
+}
+
+.game-shell {
+  position: fixed;
+  inset: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  background: #02030a;
+}
+
+#gameCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.hud,
+.actions,
+.controls {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.hud {
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud > div {
+  min-width: 86px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: rgba(3, 7, 18, 0.58);
+  backdrop-filter: blur(12px);
+}
+
+.label {
+  display: block;
+  color: #9fb8c8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  display: block;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.actions {
+  top: max(82px, calc(env(safe-area-inset-top) + 82px));
+  right: max(14px, env(safe-area-inset-right));
+}
+
+.controls {
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+
+.controls button {
+  width: 62px;
+  height: 54px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+#fireButton {
+  width: 76px;
+  color: #ff5d73;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(rgba(2, 3, 10, 0.62), rgba(2, 3, 10, 0.78));
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 0 0 28px rgba(120, 227, 255, 0.42);
+}
+
+.overlay p {
+  max-width: 34rem;
+  margin: 0;
+  color: #c8d7e2;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+}
+
+.overlay button {
+  min-width: 160px;
+  background: #f8fbff;
+  color: #02030a;
+}
+
+@media (min-width: 780px) {
+  .controls {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud {
+    gap: 6px;
+  }
+
+  .hud > div {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 8px;
+  }
+
+  .actions {
+    top: auto;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(84px, calc(env(safe-area-inset-bottom) + 84px));
+  }
+
+  .actions button {
+    min-width: 48px;
+    padding: 0 10px;
+    font-size: 0.82rem;
+  }
+}
